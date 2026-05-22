@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Приглашение на Последний звонок | Николай Григорьевич</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e9f0fa 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            position: relative;
+            animation: bgPulse 12s infinite alternate ease-in-out;
+        }
+
+        @keyframes bgPulse {
+            0% {
+                background: linear-gradient(135deg, #f0f7ff 0%, #e0eaf5 100%);
+            }
+            100% {
+                background: linear-gradient(135deg, #fef9e6 0%, #e9f0fa 100%);
+            }
+        }
+
+        .invitation-card {
+            max-width: 700px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px 48px 48px 24px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        @keyframes fadeSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .invitation-card:hover {
+            transform: scale(1.01) translateY(-3px);
+            box-shadow: 0 32px 55px -14px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #2b5876, #1e3c5c);
+            padding: 32px 24px 28px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🔔";
+            font-size: 48px;
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            opacity: 0.3;
+            transform-origin: top center;
+            animation: bellSwing 3s infinite ease-in-out;
+        }
+
+        .hero::after {
+            content: "🔔";
+            font-size: 56px;
+            position: absolute;
+            right: 20px;
+            bottom: 10px;
+            opacity: 0.3;
+            transform-origin: top center;
+            animation: bellSwing 3s infinite ease-in-out 0.5s;
+        }
+
+        @keyframes bellSwing {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(12deg); }
+            50% { transform: rotate(-8deg); }
+            75% { transform: rotate(5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: titleGlow 2s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { text-shadow: 0 0 2px rgba(255,255,200,0.3); }
+            to { text-shadow: 0 0 12px rgba(255,245,180,0.7); }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 32px 30px 40px;
+        }
+
+        .greeting {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e4663;
+            margin-bottom: 16px;
+            border-left: 5px solid #f4b942;
+            padding-left: 20px;
+            animation: fadeInRight 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message {
+            font-size: 1.05rem;
+            line-height: 1.55;
+            color: #2c3e4e;
+            margin-bottom: 28px;
+            text-align: justify;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message strong {
+            color: #c25b2c;
+        }
+
+        .details {
+            background: #fef7e8;
+            border-radius: 32px;
+            padding: 20px 24px;
+            margin: 20px 0 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            animation: scaleSoft 0.5s ease-out 0.4s both;
+        }
+
+        @keyframes scaleSoft {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .detail-item {
+            flex: 1;
+            min-width: 130px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            transition: all 0.25s;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .detail-icon {
+            font-size: 2rem;
+            transition: transform 0.2s;
+        }
+
+        .detail-item:hover .detail-icon {
+            transform: scale(1.1);
+        }
+
+        .detail-text {
+            font-weight: 500;
+            color: #1e3c5c;
+        }
+
+        .detail-text small {
+            display: block;
+            font-weight: normal;
+            font-size: 0.8rem;
+            color: #5e6f8d;
+        }
+
+        .program {
+            background: #f9fafc;
+            border-radius: 28px;
+            padding: 18px 22px;
+            margin: 15px 0 20px;
+            animation: fadeInUp 0.5s ease-out 0.5s both;
+        }
+
+        .program h3 {
+            font-size: 1.3rem;
+            color: #1e4663;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 8px;
+        }
+
+        .program-list {
+            list-style: none;
+        }
+
+        .program-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            font-size: 1rem;
+            color: #2c3e4e;
+            transition: transform 0.2s, padding-left 0.2s;
+        }
+
+        .program-list li:hover {
+            transform: translateX(5px);
+            background: #fef3e2;
+            border-radius: 20px;
+            padding-left: 8px;
+        }
+
+        .time {
+            font-weight: 700;
+            min-width: 70px;
+            color: #c25b2c;
+        }
+
+        .quote {
+            background: #eef4ff;
+            border-radius: 24px;
+            padding: 20px 24px;
+            text-align: center;
+            font-style: italic;
+            color: #2c5282;
+            margin: 20px 0 16px;
+            font-size: 1rem;
+            border: 1px solid #d9e6f5;
+            animation: fadeInUp 0.5s ease-out 0.6s both;
+            transition: all 0.3s;
+        }
+
+        .quote:hover {
+            background: #e5f0ff;
+            transform: scale(1.01);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .rsvp-button {
+            display: inline-block;
+            background: #f4b942;
+            color: #2b3b4c;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 14px 28px;
+            border-radius: 60px;
+            margin-top: 15px;
+            transition: all 0.25s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            animation: pulseGlow 2s infinite 0.8s;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                background: #f4b942;
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(244, 185, 66, 0.3), 0 6px 16px rgba(0,0,0,0.15);
+                background: #ffc857;
+            }
+            100% {
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                background: #f4b942;
+            }
+        }
+
+        .rsvp-button:hover {
+            background: #e0a32e;
+            transform: translateY(-2px) scale(1.02);
+            animation: none;
+            box-shadow: 0 12px 22px rgba(0,0,0,0.15);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: #7f8c8d;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            animation: fadeIn 0.8s ease-out 0.7s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 550px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .content {
+                padding: 24px 18px;
+            }
+            .details {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .detail-item {
+                min-width: auto;
+            }
+            @keyframes bellSwing {
+                0%, 100% { transform: rotate(0deg); }
+                25% { transform: rotate(6deg); }
+                75% { transform: rotate(-4deg); }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation-card">
+        <div class="hero">
+            <h1>Последний звонок — 2026</h1>
+            <p>Тёплый вечер воспоминаний и надежд</p>
+        </div>
+
+        <div class="content">
+            <div class="greeting">
+                Уважаемый Николай Григорьевич!
+            </div>
+
+            <div class="message">
+                Приглашаем Вас на наш праздник «<strong>Последний звонок</strong>», который состоится 
+                <strong>26 мая 2026 года в 17:00</strong> на внутреннем дворе школы.
+                <br><br>
+                Вы для нас не просто учитель, а <strong>очень важный человек</strong>. Будем рады видеть Вас.
+            </div>
+
+            <div class="details">
+                <div class="detail-item">
+                    <div class="detail-icon">📅</div>
+                    <div class="detail-text">26 мая 2026<br><small>вторник</small></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">⏰</div>
+                    <div class="detail-text">17:00 — начало праздника<br><small>сбор гостей с 16:45</small></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">🏫</div>
+                    <div class="detail-text">Внутренний двор школы № 79<br><small>г. Пермь, ул. Цимлянская, 4</small></div>
+                </div>
+            </div>
+            <div class="quote">
+                «Николай Григорьевич, спасибо за Вашу мудрость, терпение и доброту. Вы стали для нас настоящим примером. Мы будем скучать и всегда помнить Ваши уроки!»
+            </div>
+
+            <a href="https://vk.com/lubm18" class="rsvp-button">
+                ✨ Подтвердить присутствие ✨
+            </a>
+
+            <footer>
+                Ждём Вас в этот памятный вечер, чтобы вместе поставить красивую точку в школьной истории.
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
